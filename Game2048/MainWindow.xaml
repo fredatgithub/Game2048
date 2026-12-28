@@ -40,7 +40,7 @@
                 <TextBox x:Name="PlayerNameTextBox"
                          Width="220"
                          HorizontalAlignment="Left"
-                         Padding="9"
+                         Padding="6"
                          FontSize="14" />
             </StackPanel>
         </StackPanel>
@@ -79,7 +79,7 @@
                                    FontSize="12"
                                    FontWeight="Bold"
                                    Foreground="#FFEEE4DA"
-                                   Text="MEILLEUR" />
+                                   Text="MEILLEUR : " />
                         <TextBlock x:Name="BestScoreTextBlock"
                                    HorizontalAlignment="Center"
                                    FontSize="24"

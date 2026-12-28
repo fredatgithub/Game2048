@@ -162,30 +162,34 @@ namespace Game2048
       var width = settings.WindowWidth;
       var height = settings.WindowHeight;
 
-      if (double.IsNaN(left) || double.IsInfinity(left) ||
-          double.IsNaN(top) || double.IsInfinity(top) ||
-          double.IsNaN(width) || double.IsInfinity(width) || width < MinWidth ||
-          double.IsNaN(height) || double.IsInfinity(height) || height < MinHeight)
+      var isValidBounds =
+        !double.IsNaN(left) && !double.IsInfinity(left) &&
+        !double.IsNaN(top) && !double.IsInfinity(top) &&
+        !double.IsNaN(width) && !double.IsInfinity(width) && width >= MinWidth &&
+        !double.IsNaN(height) && !double.IsInfinity(height) && height >= MinHeight;
+
+      if (isValidBounds)
       {
-        return;
+        var savedBounds = new Rect(left, top, width, height);
+        var virtualScreenBounds = new Rect(
+          SystemParameters.VirtualScreenLeft,
+          SystemParameters.VirtualScreenTop,
+          SystemParameters.VirtualScreenWidth,
+          SystemParameters.VirtualScreenHeight);
+
+        if (savedBounds.IntersectsWith(virtualScreenBounds))
+        {
+          Left = left;
+          Top = top;
+          Width = width;
+          Height = height;
+        }
       }
 
-      var savedBounds = new Rect(left, top, width, height);
-      var virtualScreenBounds = new Rect(
-        SystemParameters.VirtualScreenLeft,
-        SystemParameters.VirtualScreenTop,
-        SystemParameters.VirtualScreenWidth,
-        SystemParameters.VirtualScreenHeight);
-
-      if (!savedBounds.IntersectsWith(virtualScreenBounds))
+      if (settings.WindowMaximized)
       {
-        return;
+        WindowState = WindowState.Maximized;
       }
-
-      Left = left;
-      Top = top;
-      Width = width;
-      Height = height;
     }
 
     private void SaveWindowBounds()
@@ -199,6 +203,7 @@ namespace Game2048
       settings.WindowTop = bounds.Top;
       settings.WindowWidth = bounds.Width;
       settings.WindowHeight = bounds.Height;
+      settings.WindowMaximized = WindowState == WindowState.Maximized;
       settings.Save();
     }
 

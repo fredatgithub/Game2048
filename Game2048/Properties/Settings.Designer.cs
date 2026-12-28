@@ -86,5 +86,20 @@ namespace Game2048.Properties
         this["WindowHeight"] = value;
       }
     }
+
+    [global::System.Configuration.UserScopedSettingAttribute()]
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+    [global::System.Configuration.DefaultSettingValueAttribute("False")]
+    public bool WindowMaximized
+    {
+      get
+      {
+        return ((bool)(this["WindowMaximized"]));
+      }
+      set
+      {
+        this["WindowMaximized"] = value;
+      }
+    }
   }
 }
