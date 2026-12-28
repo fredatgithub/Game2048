@@ -40,7 +40,7 @@ Le but est de combiner des tuiles pour atteindre le nombre 2048.
 
 ## Licence
 <!-- Information sur la licence du projet -->
-Voir le fichier `LICENSE.txt` pour plus de détails
+Voir le fichier [LICENSE.txt](LICENSE.txt) pour plus de détails
 
 ---
 
@@ -83,4 +83,4 @@ The high scores file is created next to the application executable.
 
 ## License
 
-See `LICENSE.txt` for more details.
+See [LICENSE.txt](LICENSE.txt) for more details.
