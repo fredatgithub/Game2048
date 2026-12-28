@@ -10,7 +10,7 @@
         MinHeight="680"
         MinWidth="520"
         Background="#FFFAF8EF"
-        KeyDown="Window_KeyDown"
+        PreviewKeyDown="Window_KeyDown"
         Closing="Window_Closing">
     <Grid Margin="24">
         <Grid.RowDefinitions>
@@ -35,11 +35,11 @@
                            FontSize="14"
                            FontWeight="SemiBold"
                            Foreground="#FF776E65"
-                           Text="Nom du joueur" />
+                           Text="Nom du joueur : " />
                 <TextBox x:Name="PlayerNameTextBox"
                          Width="220"
                          HorizontalAlignment="Left"
-                         Padding="8,5"
+                         Padding="9"
                          FontSize="14" />
             </StackPanel>
         </StackPanel>

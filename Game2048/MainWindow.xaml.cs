@@ -145,6 +145,7 @@ namespace Game2048
           return;
       }
 
+      e.Handled = true;
       if (!moved)
       {
         return;
@@ -153,7 +154,6 @@ namespace Game2048
       AddRandomTile();
       RefreshBoard();
       UpdateGameState();
-      e.Handled = true;
     }
 
     private void StartNewGame()
