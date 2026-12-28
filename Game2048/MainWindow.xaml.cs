@@ -31,6 +31,10 @@ namespace Game2048
     public MainWindow()
     {
       InitializeComponent();
+      Title = string.Format(
+        CultureInfo.InvariantCulture,
+        "Game 2048 v{0}",
+        typeof(MainWindow).Assembly.GetName().Version);
       RestoreWindowBounds();
 
       _cellBorders = new[,]
