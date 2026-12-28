@@ -49,6 +49,7 @@ namespace Game2048
         { CellText30, CellText31, CellText32, CellText33 }
       };
 
+      LoadBestScore();
       StartNewGame();
     }
 
@@ -89,42 +90,12 @@ namespace Game2048
       }
 
       var filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "2028-HighScores.txt");
-      var scores = new List<HighScore>();
 
       try
       {
-        if (File.Exists(filePath))
-        {
-          foreach (var line in File.ReadAllLines(filePath))
-          {
-            var separatorIndex = line.IndexOf('\t');
-            int score;
+        var scores = ReadHighScores(filePath);
 
-            if (separatorIndex <= 0 ||
-                !int.TryParse(line.Substring(0, separatorIndex), NumberStyles.Integer, CultureInfo.InvariantCulture, out score) ||
-                score < 0)
-            {
-              continue;
-            }
-
-            var playerName = line.Substring(separatorIndex + 1);
-            if (!string.IsNullOrWhiteSpace(playerName))
-            {
-              scores.Add(new HighScore { PlayerName = playerName, Score = score });
-            }
-          }
-        }
-
-        var currentPlayerName = PlayerNameTextBox.Text.Trim()
-          .Replace('\t', ' ')
-          .Replace('\r', ' ')
-          .Replace('\n', ' ');
-        if (string.IsNullOrWhiteSpace(currentPlayerName))
-        {
-          currentPlayerName = "Anonyme";
-        }
-
-        scores.Add(new HighScore { PlayerName = currentPlayerName, Score = _score });
+        scores.Add(new HighScore { PlayerName = GetCurrentPlayerName(), Score = _score });
         var topScores = scores
           .OrderByDescending(highScore => highScore.Score)
           .Take(10)
@@ -152,6 +123,80 @@ namespace Game2048
           MessageBoxButton.OK,
           MessageBoxImage.Error);
       }
+    }
+
+    private void LoadBestScore()
+    {
+      var filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "2028-HighScores.txt");
+
+      try
+      {
+        var bestScore = ReadHighScores(filePath)
+          .OrderByDescending(highScore => highScore.Score)
+          .FirstOrDefault();
+
+        if (bestScore != null)
+        {
+          _bestScore = bestScore.Score;
+          BestScorePlayerTextBlock.Text = bestScore.PlayerName;
+        }
+      }
+      catch (IOException exception)
+      {
+        MessageBox.Show(
+          "Impossible de charger le meilleur score : " + exception.Message,
+          "Erreur de lecture",
+          MessageBoxButton.OK,
+          MessageBoxImage.Error);
+      }
+      catch (UnauthorizedAccessException exception)
+      {
+        MessageBox.Show(
+          "Impossible de charger le meilleur score : " + exception.Message,
+          "Erreur de lecture",
+          MessageBoxButton.OK,
+          MessageBoxImage.Error);
+      }
+    }
+
+    private static List<HighScore> ReadHighScores(string filePath)
+    {
+      var scores = new List<HighScore>();
+      if (!File.Exists(filePath))
+      {
+        return scores;
+      }
+
+      foreach (var line in File.ReadAllLines(filePath))
+      {
+        var separatorIndex = line.IndexOf('\t');
+        int score;
+
+        if (separatorIndex <= 0 ||
+            !int.TryParse(line.Substring(0, separatorIndex), NumberStyles.Integer, CultureInfo.InvariantCulture, out score) ||
+            score < 0)
+        {
+          continue;
+        }
+
+        var playerName = line.Substring(separatorIndex + 1);
+        if (!string.IsNullOrWhiteSpace(playerName))
+        {
+          scores.Add(new HighScore { PlayerName = playerName, Score = score });
+        }
+      }
+
+      return scores;
+    }
+
+    private string GetCurrentPlayerName()
+    {
+      var playerName = PlayerNameTextBox.Text.Trim()
+        .Replace('\t', ' ')
+        .Replace('\r', ' ')
+        .Replace('\n', ' ');
+
+      return string.IsNullOrWhiteSpace(playerName) ? "Anonyme" : playerName;
     }
 
     private void RestoreWindowBounds()
@@ -412,6 +457,7 @@ namespace Game2048
           if (_score > _bestScore)
           {
             _bestScore = _score;
+            BestScorePlayerTextBlock.Text = GetCurrentPlayerName();
           }
 
           if (mergedValue == 2048)

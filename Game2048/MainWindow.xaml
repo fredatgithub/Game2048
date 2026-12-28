@@ -32,15 +32,16 @@
                 Utilisez les flèches du clavier pour déplacer et fusionner les tuiles.
             </TextBlock>
             <StackPanel Margin="0,12,0,0" Orientation="Horizontal">
-                <TextBlock Margin="0,0,0,4"
+                <TextBlock Margin="0,0,8,0"
+                           VerticalAlignment="Center"
                            FontSize="14"
                            FontWeight="SemiBold"
                            Foreground="#FF776E65"
-                           Text="Nom du joueur : " />
+                           Text="Nom du joueur :" />
                 <TextBox x:Name="PlayerNameTextBox"
                          Width="220"
                          HorizontalAlignment="Left"
-                         Padding="6"
+                         Padding="5"
                          FontSize="14" />
             </StackPanel>
         </StackPanel>
@@ -79,7 +80,13 @@
                                    FontSize="12"
                                    FontWeight="Bold"
                                    Foreground="#FFEEE4DA"
-                                   Text="MEILLEUR : " />
+                                   Text="MEILLEUR" />
+                        <TextBlock x:Name="BestScorePlayerTextBlock"
+                                   HorizontalAlignment="Center"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   Foreground="#FFEEE4DA"
+                                   Text="Aucun record" />
                         <TextBlock x:Name="BestScoreTextBlock"
                                    HorizontalAlignment="Center"
                                    FontSize="24"
