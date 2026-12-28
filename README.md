@@ -38,3 +38,41 @@ Le but est de combiner des tuiles pour atteindre le nombre 2048.
 ## Licence
 <!-- Information sur la licence du projet -->
 Voir le fichier `LICENSE.txt` pour plus de détails
+
+---
+
+# 2048 Game (English)
+
+## Description
+
+An implementation of the 2048 game in C# using WPF (Windows Presentation Foundation).
+The goal is to combine tiles to reach 2048.
+
+## Requirements
+
+- .NET Framework
+- Windows to run the WPF application
+
+## Installation
+
+1. Download or clone the repository
+2. Open `Game2048.sln` in Visual Studio
+3. Build the solution
+4. Run the application
+
+## Features
+
+- WPF graphical interface
+- Classic 2048 game mechanics
+- Score and move management
+
+## Main Files
+
+- `MainWindow.xaml` - Main user interface
+- `MainWindow.xaml.cs` - Main window logic
+- `App.xaml` - Application configuration
+- `Game2048.csproj` - C# project file
+
+## License
+
+See `LICENSE.txt` for more details.
