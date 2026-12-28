@@ -9,6 +9,7 @@
         Width="540"
         MinHeight="680"
         MinWidth="520"
+        WindowStartupLocation="Manual"
         Background="#FFFAF8EF"
         PreviewKeyDown="Window_KeyDown"
         Closing="Window_Closing">

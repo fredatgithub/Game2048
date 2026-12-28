@@ -28,6 +28,7 @@ Le but est de combiner des tuiles pour atteindre le nombre 2048.
 - Mécanique de jeu classique du 2048
 - Gestion des scores et des mouvements
 - Saisie du nom du joueur et sauvegarde des 10 meilleurs scores dans `2028-HighScores.txt` à la fermeture
+- Sauvegarde et restauration de la taille et de la position de la fenêtre
 
 ## Fichiers Principaux
 <!-- Description des fichiers clés du projet -->
@@ -67,6 +68,7 @@ The goal is to combine tiles to reach 2048.
 - Classic 2048 game mechanics
 - Score and move management
 - Player name entry and top 10 score saving to `2028-HighScores.txt` when the application closes
+- Window size and position are saved and restored between launches
 
 ## Main Files
 

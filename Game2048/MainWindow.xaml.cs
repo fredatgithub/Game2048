@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Configuration;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -30,6 +31,7 @@ namespace Game2048
     public MainWindow()
     {
       InitializeComponent();
+      RestoreWindowBounds();
 
       _cellBorders = new[,]
       {
@@ -57,6 +59,35 @@ namespace Game2048
 
     private void Window_Closing(object sender, CancelEventArgs e)
     {
+      try
+      {
+        SaveWindowBounds();
+      }
+      catch (ConfigurationErrorsException exception)
+      {
+        MessageBox.Show(
+          "Impossible d'enregistrer la taille et la position de la fenêtre : " + exception.Message,
+          "Erreur d'enregistrement",
+          MessageBoxButton.OK,
+          MessageBoxImage.Error);
+      }
+      catch (IOException exception)
+      {
+        MessageBox.Show(
+          "Impossible d'enregistrer la taille et la position de la fenêtre : " + exception.Message,
+          "Erreur d'enregistrement",
+          MessageBoxButton.OK,
+          MessageBoxImage.Error);
+      }
+      catch (UnauthorizedAccessException exception)
+      {
+        MessageBox.Show(
+          "Impossible d'enregistrer la taille et la position de la fenêtre : " + exception.Message,
+          "Erreur d'enregistrement",
+          MessageBoxButton.OK,
+          MessageBoxImage.Error);
+      }
+
       var filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "2028-HighScores.txt");
       var scores = new List<HighScore>();
 
@@ -121,6 +152,54 @@ namespace Game2048
           MessageBoxButton.OK,
           MessageBoxImage.Error);
       }
+    }
+
+    private void RestoreWindowBounds()
+    {
+      var settings = Properties.Settings.Default;
+      var left = settings.WindowLeft;
+      var top = settings.WindowTop;
+      var width = settings.WindowWidth;
+      var height = settings.WindowHeight;
+
+      if (double.IsNaN(left) || double.IsInfinity(left) ||
+          double.IsNaN(top) || double.IsInfinity(top) ||
+          double.IsNaN(width) || double.IsInfinity(width) || width < MinWidth ||
+          double.IsNaN(height) || double.IsInfinity(height) || height < MinHeight)
+      {
+        return;
+      }
+
+      var savedBounds = new Rect(left, top, width, height);
+      var virtualScreenBounds = new Rect(
+        SystemParameters.VirtualScreenLeft,
+        SystemParameters.VirtualScreenTop,
+        SystemParameters.VirtualScreenWidth,
+        SystemParameters.VirtualScreenHeight);
+
+      if (!savedBounds.IntersectsWith(virtualScreenBounds))
+      {
+        return;
+      }
+
+      Left = left;
+      Top = top;
+      Width = width;
+      Height = height;
+    }
+
+    private void SaveWindowBounds()
+    {
+      var bounds = WindowState == WindowState.Normal
+        ? new Rect(Left, Top, ActualWidth, ActualHeight)
+        : RestoreBounds;
+      var settings = Properties.Settings.Default;
+
+      settings.WindowLeft = bounds.Left;
+      settings.WindowTop = bounds.Top;
+      settings.WindowWidth = bounds.Width;
+      settings.WindowHeight = bounds.Height;
+      settings.Save();
     }
 
     private void Window_KeyDown(object sender, KeyEventArgs e)
