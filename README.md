@@ -27,6 +27,7 @@ Le but est de combiner des tuiles pour atteindre le nombre 2048.
 - Interface graphique WPF
 - Mécanique de jeu classique du 2048
 - Gestion des scores et des mouvements
+- Saisie du nom du joueur et sauvegarde des 10 meilleurs scores dans `2028-HighScores.txt` à la fermeture
 
 ## Fichiers Principaux
 <!-- Description des fichiers clés du projet -->
@@ -65,6 +66,7 @@ The goal is to combine tiles to reach 2048.
 - WPF graphical interface
 - Classic 2048 game mechanics
 - Score and move management
+- Player name entry and top 10 score saving to `2028-HighScores.txt` when the application closes
 
 ## Main Files
 
@@ -72,6 +74,8 @@ The goal is to combine tiles to reach 2048.
 - `MainWindow.xaml.cs` - Main window logic
 - `App.xaml` - Application configuration
 - `Game2048.csproj` - C# project file
+
+The high scores file is created next to the application executable.
 
 ## License
 

@@ -1,5 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Globalization;
+using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -49,6 +53,74 @@ namespace Game2048
     private void NewGameButton_Click(object sender, RoutedEventArgs e)
     {
       StartNewGame();
+    }
+
+    private void Window_Closing(object sender, CancelEventArgs e)
+    {
+      var filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "2028-HighScores.txt");
+      var scores = new List<HighScore>();
+
+      try
+      {
+        if (File.Exists(filePath))
+        {
+          foreach (var line in File.ReadAllLines(filePath))
+          {
+            var separatorIndex = line.IndexOf('\t');
+            int score;
+
+            if (separatorIndex <= 0 ||
+                !int.TryParse(line.Substring(0, separatorIndex), NumberStyles.Integer, CultureInfo.InvariantCulture, out score) ||
+                score < 0)
+            {
+              continue;
+            }
+
+            var playerName = line.Substring(separatorIndex + 1);
+            if (!string.IsNullOrWhiteSpace(playerName))
+            {
+              scores.Add(new HighScore { PlayerName = playerName, Score = score });
+            }
+          }
+        }
+
+        var currentPlayerName = PlayerNameTextBox.Text.Trim()
+          .Replace('\t', ' ')
+          .Replace('\r', ' ')
+          .Replace('\n', ' ');
+        if (string.IsNullOrWhiteSpace(currentPlayerName))
+        {
+          currentPlayerName = "Anonyme";
+        }
+
+        scores.Add(new HighScore { PlayerName = currentPlayerName, Score = _score });
+        var topScores = scores
+          .OrderByDescending(highScore => highScore.Score)
+          .Take(10)
+          .Select(highScore => string.Format(
+            CultureInfo.InvariantCulture,
+            "{0}\t{1}",
+            highScore.Score,
+            highScore.PlayerName));
+
+        File.WriteAllLines(filePath, topScores);
+      }
+      catch (IOException exception)
+      {
+        MessageBox.Show(
+          "Impossible d'enregistrer les meilleurs scores : " + exception.Message,
+          "Erreur d'enregistrement",
+          MessageBoxButton.OK,
+          MessageBoxImage.Error);
+      }
+      catch (UnauthorizedAccessException exception)
+      {
+        MessageBox.Show(
+          "Impossible d'enregistrer les meilleurs scores : " + exception.Message,
+          "Erreur d'enregistrement",
+          MessageBoxButton.OK,
+          MessageBoxImage.Error);
+      }
     }
 
     private void Window_KeyDown(object sender, KeyEventArgs e)
@@ -418,6 +490,12 @@ namespace Game2048
     private static SolidColorBrush CreateBrush(Color color)
     {
       return new SolidColorBrush(color);
+    }
+
+    private sealed class HighScore
+    {
+      public string PlayerName { get; set; }
+      public int Score { get; set; }
     }
   }
 }
