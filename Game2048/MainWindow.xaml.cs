@@ -527,7 +527,7 @@ namespace Game2048
 
       StatusTextBlock.Text = CanMove()
         ? "Continuez, la grille est encore ouverte."
-        : "Partie terminee. Relancez pour recommencer.";
+        : "Fin de partie";
     }
 
     private bool CanMove()
