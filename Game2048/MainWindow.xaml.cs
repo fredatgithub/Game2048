@@ -26,7 +26,8 @@ namespace Game2048
 
     private int _score;
     private int _bestScore;
-    private bool _hasWon;
+    private bool _hasReachedMilestone;
+    private int _lastMilestone;
 
     public MainWindow()
     {
@@ -293,7 +294,8 @@ namespace Game2048
     {
       Array.Clear(_board, 0, _board.Length);
       _score = 0;
-      _hasWon = false;
+      _hasReachedMilestone = false;
+      _lastMilestone = 0;
 
       AddRandomTile();
       AddRandomTile();
@@ -464,9 +466,10 @@ namespace Game2048
             BestScorePlayerTextBlock.Text = GetCurrentPlayerName();
           }
 
-          if (mergedValue == 2048)
+          if (mergedValue >= 2048)
           {
-            _hasWon = true;
+            _hasReachedMilestone = true;
+            _lastMilestone = Math.Max(_lastMilestone, mergedValue);
           }
 
           currentIndex += 2;
@@ -522,10 +525,16 @@ namespace Game2048
 
     private void UpdateGameState()
     {
-      if (_hasWon)
+      if (_hasReachedMilestone)
       {
-        StatusTextBlock.Text = "2048 atteint ! Continuez ou relancez.";
-        _hasWon = false;
+        var nextMilestone = (long)_lastMilestone * 2;
+        StatusTextBlock.Text = string.Format(
+          CultureInfo.InvariantCulture,
+          "Félicitations ! {0} atteint. Prochain objectif : {1} (x2) !",
+          _lastMilestone,
+          nextMilestone);
+        _hasReachedMilestone = false;
+        _lastMilestone = 0;
         return;
       }
 
